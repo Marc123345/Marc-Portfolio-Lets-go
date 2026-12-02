@@ -74,6 +74,11 @@ const entries: Entry[] = [
   { path: 'work/case-studies/relay', priority: 0.8, lastModified: '2026-11-26' },
 
   // Blog posts
+  { path: 'blog/multiplayer-cursors-in-react', priority: 0.8, lastModified: '2026-12-02' },
+  { path: 'blog/glsl-shaders-in-react-interactive-images', priority: 0.8, lastModified: '2026-12-02' },
+  { path: 'blog/postgres-18-and-rust-backend-tooling', priority: 0.8, lastModified: '2026-12-02' },
+  { path: 'blog/patching-critical-framework-vulnerabilities', priority: 0.8, lastModified: '2026-12-02' },
+  { path: 'blog/passkeys-and-auth-in-the-age-of-ai', priority: 0.8, lastModified: '2026-12-02' },
   { path: 'blog/gohighlevel-leadconnector-website-leads', priority: 0.8, lastModified: '2026-11-17' },
   { path: 'blog/experimental-navigation-beyond-the-navbar', priority: 0.8, lastModified: '2026-10-29' },
   { path: 'blog/machine-experience-mx-lightweight-frontends', priority: 0.8, lastModified: '2026-10-29' },

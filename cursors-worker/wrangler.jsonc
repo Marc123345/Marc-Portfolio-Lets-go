@@ -1,0 +1,15 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Live cursors for /blog/multiplayer-cursors-in-react.
+  // One Durable Object per blog post relays pointer positions between readers.
+  // Deploy: cd cursors-worker && npx wrangler deploy
+  "name": "blog-cursors",
+  "main": "index.js",
+  "compatibility_date": "2026-04-15",
+  "workers_dev": true,
+  "routes": [{ "pattern": "cursors.marcfriedmanportfolio.com", "custom_domain": true }],
+  "durable_objects": {
+    "bindings": [{ "name": "ROOM", "class_name": "Room" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+}

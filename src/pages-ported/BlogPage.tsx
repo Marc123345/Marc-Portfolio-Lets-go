@@ -38,6 +38,56 @@ type Post = {
 
 const posts: Post[] = [
   {
+    id: 'multiplayer-cursors-in-react',
+    title: "Multiplayer Cursors in 50 Lines of React",
+    excerpt:
+      "Show live cursors for everyone reading the same page with a React hook and a Cloudflare Durable Object. The cursors on this post are real: open it in two windows to see.",
+    date: 'December 2, 2026',
+    readTime: '9 min read',
+    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2000&q=80',
+    categories: ["React", "Realtime", "Cloudflare"],
+  },
+  {
+    id: 'glsl-shaders-in-react-interactive-images',
+    title: "Custom GLSL Shaders in React: Turning Boring Images into Interactive Fluid",
+    excerpt:
+      "Build a mouse-driven ripple effect on an image with a hand-written GLSL shader and React, no 3D library needed. With a live demo whose uniforms you can tweak in real time.",
+    date: 'December 2, 2026',
+    readTime: '11 min read',
+    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=2000&q=80',
+    categories: ["WebGL", "React", "Creative Coding"],
+  },
+  {
+    id: 'postgres-18-and-rust-backend-tooling',
+    title: "Postgres 18, Rust Tooling and the Backend Stack I Use Now",
+    excerpt:
+      "The Postgres 18 features worth upgrading for, why so much JavaScript tooling is now written in Rust, and how I adopt newer backend tools without betting a client project on them.",
+    date: 'December 2, 2026',
+    readTime: '10 min read',
+    image: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=2000&q=80',
+    categories: ["Backend", "Postgres", "Rust"],
+  },
+  {
+    id: 'patching-critical-framework-vulnerabilities',
+    title: "Patching Critical Server and Framework Vulnerabilities Without Panic",
+    excerpt:
+      "What React2Shell and the Next.js middleware bypass taught me about patching fast: knowing what you run, judging whether a flaw reaches you, and shipping the fix in hours.",
+    date: 'December 2, 2026',
+    readTime: '9 min read',
+    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=2000&q=80',
+    categories: ["Security", "Next.js", "DevOps"],
+  },
+  {
+    id: 'passkeys-and-auth-in-the-age-of-ai',
+    title: "Passkeys and Rethinking Login in the Age of AI",
+    excerpt:
+      "Why passwords and text-message codes are losing to AI-written phishing, how passkeys work and how I add them to Next.js, and how to give AI agents access without handing over a password.",
+    date: 'December 2, 2026',
+    readTime: '10 min read',
+    image: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=2000&q=80',
+    categories: ["Security", "Auth", "AI"],
+  },
+  {
     id: 'gohighlevel-leadconnector-website-leads',
     title: 'Sending Website Leads to GoHighLevel and LeadConnector',
     excerpt:
