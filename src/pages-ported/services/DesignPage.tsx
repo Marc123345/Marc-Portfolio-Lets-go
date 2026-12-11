@@ -57,7 +57,7 @@ export default function DesignPage() {
   return (
     <div className="scheme-systems">
       <ServiceMasthead
-        kicker="Service · UI/UX for Complex Systems"
+        kicker="Service · UX/UI Design for Complex Systems"
         title="Complex systems,"
         italicWord="made clear."
         volumeNumber="02"

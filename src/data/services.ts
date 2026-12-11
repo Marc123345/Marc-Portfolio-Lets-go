@@ -25,11 +25,11 @@ export const SERVICES: ArcCard[] = [
   },
   {
     id: 'design',
-    title: 'UI/UX for Complex Systems',
+    title: 'UX/UI Design for Complex Systems',
     category: 'Design',
     blurb:
       'Dashboards, internal tools and data-heavy products that people can use without a manual.',
-    href: '/services/design/',
+    href: '/services/ux-ui-design/',
     bullets: ['Dashboards + internal tools', 'Research → structure → ship', 'A11y AA'],
   },
   {

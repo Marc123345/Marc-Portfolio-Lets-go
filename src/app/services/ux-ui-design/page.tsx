@@ -2,27 +2,27 @@ import type { Metadata } from 'next';
 import DesignPage from '@/pages-ported/services/DesignPage';
 
 export const metadata: Metadata = {
-  title: { absolute: 'UI/UX Design for Complex Systems | Dashboards & Internal Tools | Marc Friedman' },
-  description: 'UI/UX design for complex systems: dashboards, internal tools and data-heavy products. Workflow research, information architecture, interface design and design systems, from a designer who also ships the front-end code.',
-  alternates: { canonical: 'https://www.marcfriedmanportfolio.com/services/design/' },
+  title: { absolute: 'UX/UI Design for Complex Systems | Dashboards & Internal Tools | Marc Friedman' },
+  description: 'UX/UI design for complex systems: dashboards, internal tools and data-heavy products. Workflow research, information architecture, interface design and design systems, from a designer who also ships the front-end code.',
+  alternates: { canonical: 'https://www.marcfriedmanportfolio.com/services/ux-ui-design/' },
   openGraph: {
-    title: 'UI/UX Design for Complex Systems | Dashboards & Internal Tools | Marc Friedman',
-    description: 'UI/UX design for complex systems: dashboards, internal tools and data-heavy products. Workflow research, information architecture, interface design and design systems, from a designer who also ships the front-end code.',
-    url: 'https://www.marcfriedmanportfolio.com/services/design/',
+    title: 'UX/UI Design for Complex Systems | Dashboards & Internal Tools | Marc Friedman',
+    description: 'UX/UI design for complex systems: dashboards, internal tools and data-heavy products. Workflow research, information architecture, interface design and design systems, from a designer who also ships the front-end code.',
+    url: 'https://www.marcfriedmanportfolio.com/services/ux-ui-design/',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'UI/UX Design for Complex Systems | Dashboards & Internal Tools | Marc Friedman',
-    description: 'UI/UX design for complex systems: dashboards, internal tools and data-heavy products. Workflow research, information architecture, interface design and design systems, from a designer who also ships the front-end code.',
+    title: 'UX/UI Design for Complex Systems | Dashboards & Internal Tools | Marc Friedman',
+    description: 'UX/UI design for complex systems: dashboards, internal tools and data-heavy products. Workflow research, information architecture, interface design and design systems, from a designer who also ships the front-end code.',
   },
 };
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'Marc Friedman, UI/UX for Complex Systems',
-  url: 'https://www.marcfriedmanportfolio.com/services/design/',
+  name: 'Marc Friedman, UX/UI Design for Complex Systems',
+  url: 'https://www.marcfriedmanportfolio.com/services/ux-ui-design/',
   areaServed: 'Worldwide',
   knowsAbout: [
     'UI Design',

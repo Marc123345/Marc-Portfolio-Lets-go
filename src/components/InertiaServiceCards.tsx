@@ -32,7 +32,7 @@ const VISUALS: Record<string, { icon: LucideIcon; image: string; project: string
   'design-systems':      { icon: Layers,             project: 'Videoleap',         image: `${VIMEO}/1725299147-e7ee777ef41af59a9586f356fb324b2f196242d92db451c5a44f760574320553-d_640?region=us` },
   'startup-mvp':         { icon: Rocket,             project: 'AutoMarginX',       image: `${VIMEO}/1724812001-475740b8780333068bb9ad10a9c161ad1c322af042c3f26e7e5364580bb26826-d_640?region=us` },
   'ai-integration':      { icon: Sparkles,           project: 'AutoMarginX',       image: `${VIMEO}/1724843119-2a9387a63e4a7b87a847e72081f11e16e759d8afdee12eaaa8d0076d0007c75a-d_640?region=us` },
-  'cybersecurity':       { icon: ShieldCheck,        project: 'Ask Africa',        image: `${IK}/Ask-Africa-Detail-Image-Only.jpg?tr=w-640` },
+  'cybersecurity':       { icon: ShieldCheck,        project: 'Tracefold',         image: '/images/case-studies/tracefold/cover.webp' },
   'seo-content-layout':  { icon: FileSearch,         project: 'H2H Marketing',     image: `${IK}/H2H-Social-Homepage-Image-Only.jpg?tr=w-640` },
   'aeo':                 { icon: MessageSquareQuote, project: 'Ask Africa',        image: `${IK}/Ask-Africa-Homepage-Image-Only.jpg?tr=w-640` },
   'geo':                 { icon: BrainCircuit,       project: 'H2H Marketing',     image: `${IK}/H2H-Social-Detail-Image-Only.jpg?tr=w-640` },

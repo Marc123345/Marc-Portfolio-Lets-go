@@ -240,7 +240,7 @@ export default function BuildingDataDrivenDesignSystemsPage() {
               <h4 className="text-lg font-semibold text-white mb-4">Explore More Resources</h4>
               <div className="grid md:grid-cols-3 gap-4">
                 <NextLink 
-                  href="/services/design/" 
+                  href="/services/ux-ui-design/" 
                   className="text-[#A3D1FF] hover:text-white transition-colors"
                   title="Professional UI/UX design services"
                 >

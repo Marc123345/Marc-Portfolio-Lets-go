@@ -27,7 +27,7 @@ const entries: Entry[] = [
   { path: 'services', priority: 0.9 },
   { path: 'services/b2b-web-design', priority: 0.9, lastModified: '2026-11-17' },
   { path: 'services/web-development', priority: 0.9 },
-  { path: 'services/design', priority: 0.9 },
+  { path: 'services/ux-ui-design', priority: 0.9, lastModified: '2026-12-11' },
   { path: 'services/design-systems', priority: 0.9 },
   { path: 'services/startup-mvp', priority: 0.9 },
   { path: 'services/ai-integration', priority: 0.9 },

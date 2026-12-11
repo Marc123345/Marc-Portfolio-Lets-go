@@ -179,22 +179,20 @@ export default function CybersecurityPage() {
         <WorkRow
           items={[
             {
-              href: '/services/design-systems/',
+              href: '/work/case-studies/sentinel-ds/',
               title: 'Sentinel DS',
               blurb:
-                'Open-source cybersecurity design system, tokens, components, SOC-ready patterns.',
-              image:
-                '/images/case-studies/paving-leads.jpg',
-              tags: ['DS', 'Security'],
+                'Open-source cybersecurity design system for SOC analysts: a 5-level severity scale, dual themes and 15+ drop-in React components.',
+              image: 'https://ik.imagekit.io/qcvroy8xpd/image%201%20(10).png',
+              tags: ['Open Source', 'SOC', 'Design System'],
             },
             {
-              href: '/work/case-studies/automarginx/',
-              title: 'AutoMarginX',
+              href: '/work/case-studies/tracefold/',
+              title: 'Tracefold',
               blurb:
-                'Role-based dealer analytics platform with secure auth and auditable data flows.',
-              image:
-                'https://ik.imagekit.io/qcvroy8xpd/PW8VUKH.png?updatedAt=1759693058055&tr=f-webp',
-              tags: ['Auth', 'Analytics'],
+                'Security-operations UI kit for tracing identity alerts, reviewing evidence and approving a response on desktop and mobile.',
+              image: '/images/case-studies/tracefold/cover.webp',
+              tags: ['Security Ops', 'Identity', 'Figma'],
             },
           ]}
         />

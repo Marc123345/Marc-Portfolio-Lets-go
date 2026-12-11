@@ -57,7 +57,7 @@ export const WORK_SERVICES: WorkService[] = [
   {
     key: 'product',
     label: 'Product UX',
-    href: '/services/design/',
+    href: '/services/ux-ui-design/',
     blurb: 'Dashboards and app flows for people who use the product every day.',
     projects: ['Tracefold', 'Silicon Atlas', 'Relay', 'MyTube', 'AutoMarginX', 'Fleet Management', 'Videoleap'],
   },
