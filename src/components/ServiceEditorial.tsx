@@ -280,6 +280,7 @@ export function EditorialSection({
   lead,
   children,
   bg = 'bg-black',
+  decor,
 }: {
   chapter: string;
   label: string;
@@ -288,12 +289,15 @@ export function EditorialSection({
   lead?: React.ReactNode;
   children: React.ReactNode;
   bg?: string;
+  /** Optional background layer (SilkCanvas, ScrollSpiral...), clipped to the section. */
+  decor?: React.ReactNode;
 }) {
   return (
     <section
       className={`relative py-24 md:py-32 px-6 lg:px-12 ${bg} border-t border-white/10`}
     >
-      <div className="max-w-7xl mx-auto">
+      {decor && <div className="absolute inset-0 overflow-clip pointer-events-none">{decor}</div>}
+      <div className="max-w-7xl mx-auto relative">
         <ChapterMarker number={chapter} label={label} />
         <h2
           className="text-white leading-[0.95] tracking-[-0.03em] mb-8 max-w-5xl"

@@ -14,6 +14,8 @@ import {
   ServiceNavigator,
 } from '@/components/ServiceEditorial';
 import { reviews, clientInfo } from '@/data/testimonials';
+import SilkCanvas from '@/components/SilkCanvas';
+import { ScrollSpiral, SpinBadge, FloatPill } from '@/components/MotionAccents';
 
 const FactoryHero = dynamic(() => import('@/components/FactoryHero'), { ssr: false });
 
@@ -73,6 +75,22 @@ function LoopVideo({ src, poster, label, className = '' }: { src: string; poster
   return <video ref={ref} className={`block w-full h-auto bg-[#0b0c0e] ${className}`} src={src} poster={poster} muted loop playsInline preload="none" aria-label={label} />;
 }
 
+/** Silk background that stays on screen through a pinned (tall) section instead of stretching over it. */
+function StickySilk({ className = '', flip = false }: { className?: string; flip?: boolean }) {
+  return (
+    <div className="sticky top-0 h-screen w-full">
+      <SilkCanvas className={className} flip={flip} />
+    </div>
+  );
+}
+
+/** Soft accent glow placed behind a framed visual, as on the About page portrait. */
+function Glow({ className = '' }: { className?: string }) {
+  return <div aria-hidden className={`absolute rounded-full bg-[#A3D1FF]/20 blur-[80px] pointer-events-none ${className}`} />;
+}
+
+const DEPTH = 'shadow-[30px_40px_70px_-20px_rgba(0,0,0,0.85)]';
+
 function Ticks({ items }: { items: string[] }) {
   return (
     <ul className="border-t border-white/10">
@@ -103,13 +121,20 @@ function ProblemCompare() {
             <p className="py-4 border-b border-white/10 text-[#A3D1FF] text-lg">A website that communicates very little of it.</p>
           </div>
 
-          <figure className="m-0">
-            <div className="relative aspect-video overflow-hidden border border-white/10 bg-white hidden lg:block">
-              <OrdinarySite />
-              <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${(1 - reveal) * 100}%)` }}>
-                <span className="absolute inset-y-0 left-0 w-[2px] bg-[#A3D1FF] z-10" />
-                <LoopVideo src={`${A}/orvane-tour.mp4`} poster={`${A}/orvane-tour.webp`} className="!h-full object-cover" label="ORVANE concept site: a scroll-driven tour of a factory hall" />
+          <figure className="m-0 relative">
+            <div className="hidden lg:block relative" style={{ perspective: 1400 }}>
+              <Glow className="inset-[12%]" />
+              <div
+                className={`relative aspect-video overflow-hidden border border-white/10 bg-white ${DEPTH}`}
+                style={{ transform: `rotateY(${-14 * (1 - reveal)}deg) rotateX(${5 * (1 - reveal)}deg)`, transformOrigin: '30% 50%' }}
+              >
+                <OrdinarySite />
+                <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${(1 - reveal) * 100}%)` }}>
+                  <span className="absolute inset-y-0 left-0 w-[2px] bg-[#A3D1FF] z-10" />
+                  <LoopVideo src={`${A}/orvane-tour.mp4`} poster={`${A}/orvane-tour.webp`} className="!h-full object-cover" label="ORVANE concept site: a scroll-driven tour of a factory hall" />
+                </div>
               </div>
+              <FloatPill className="absolute -left-6 -top-5 z-10" tilt={-10}>{reveal < 0.5 ? 'Before' : 'After'}</FloatPill>
             </div>
             {/* phones and tablets: both states, stacked, nothing moving on scroll */}
             <div className="lg:hidden space-y-6">
@@ -161,15 +186,22 @@ function OrvaneLive() {
 
   return (
     <div ref={wrap} className="relative lg:h-[180vh]">
-      <div className="lg:sticky lg:top-0 relative h-[70svh] lg:h-screen overflow-hidden bg-[#0a0a0a] border border-white/10">
+      <div className="lg:sticky lg:top-24 relative h-[70svh] lg:h-[calc(100vh-9rem)]">
+      <Glow className="inset-[10%] hidden lg:block" />
+      <FloatPill className="hidden lg:block absolute -left-5 top-8 z-20" tilt={-10}>Live 3D · running now</FloatPill>
+      <div className="hidden lg:block absolute -right-6 -bottom-8 z-20">
+        <SpinBadge text="EXPLORE ORVANE • LIVE CONCEPT • " href={ORVANE_URL} label="Explore the ORVANE concept site" size={112} />
+      </div>
+      <div className={`relative h-full overflow-hidden bg-[#0a0a0a] border border-white/10 ${DEPTH}`}>
         <img src={`${A}/cap-facility.webp`} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-80" />
         <div className={`absolute inset-0 transition-opacity duration-1000 ${ready ? 'opacity-100' : 'opacity-0'}`}>
           <FactoryHero progressRef={progress} onReady={onReady} />
         </div>
         <div className="absolute left-6 lg:left-12 bottom-6 right-6 flex flex-wrap justify-between gap-3 text-[10px] md:text-xs font-mono uppercase tracking-[0.25em] text-white/60 pointer-events-none">
           <span>Live render · ORVANE factory hall</span>
-          <span className="hidden lg:inline">Scroll to fly in</span>
+          <span className="hidden lg:inline pr-28">Scroll to fly in</span>
         </div>
+      </div>
       </div>
     </div>
   );
@@ -275,7 +307,12 @@ function Capabilities() {
           ))}
         </div>
         <div id="cap-panel" role="tabpanel" aria-labelledby={`cap-tab-${active}`} className="sticky top-28 self-start">
-          {c.img ? <img key={c.img} src={c.img} alt={c.alt} className="block w-full h-auto bg-[#0b0c0e]" loading="lazy" /> : <QuoteDemo />}
+          <div className="relative">
+            <Glow className="inset-[12%]" />
+            {c.img
+              ? <img key={c.img} src={c.img} alt={c.alt} className={`relative block w-full h-auto bg-[#0b0c0e] border border-white/10 ${DEPTH}`} loading="lazy" />
+              : <div className={`relative ${DEPTH}`}><QuoteDemo /></div>}
+          </div>
           <p className="text-white text-3xl mt-8 mb-4" style={{ fontFamily: SERIF }}>{c.value}.</p>
           <p className="text-white/70 text-lg leading-relaxed max-w-2xl">{c.text}</p>
         </div>
@@ -343,9 +380,9 @@ function Timeline() {
               </button>
             ))}
           </div>
-          <ol ref={track} className="flex gap-6 will-change-transform" style={{ transform: `translate3d(${-shift * p}px,0,0)` }}>
+          <ol ref={track} className="flex gap-6 pt-4 pb-16 will-change-transform" style={{ transform: `translate3d(${-shift * p}px,0,0)` }}>
             {STAGES.map((s, i) => (
-              <li key={s.t} className={`ui-card shrink-0 w-[min(400px,30vw)] p-8 transition-colors ${i === active ? '!bg-[#1a1a1a] !border-[#A3D1FF]/40' : ''}`}>
+              <li key={s.t} className={`ui-card shrink-0 w-[min(400px,30vw)] p-8 transition-[background-color,border-color,transform,box-shadow] duration-500 ${i === active ? `!bg-[#1a1a1a] !border-[#A3D1FF]/40 -translate-y-3 ${DEPTH}` : ''}`}>
                 <span className={`block font-mono text-sm tracking-[0.2em] mb-10 ${i === active ? 'text-[#A3D1FF]' : 'text-white/40'}`}>{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="text-white text-2xl leading-tight mb-4" style={{ fontFamily: SERIF, fontWeight: 500 }}>{s.t}</h3>
                 <p className="text-white/60 leading-relaxed">{s.d}</p>
@@ -447,7 +484,8 @@ export default function ManufacturingWebsitesPage() {
         imageSrc={`${A}/cap-facility.webp`}
       />
 
-      <EditorialSection chapter="01" label="The problem" title="Some businesses need to be seen" italicTitle="to be understood.">
+      <EditorialSection chapter="01" label="The problem" title="Some businesses need to be seen" italicTitle="to be understood."
+        decor={<><StickySilk className="opacity-50" /><ScrollSpiral className="absolute top-10 -right-16 hidden xl:block opacity-70" size={260} /></>}>
         <ProblemCompare />
       </EditorialSection>
 
@@ -457,6 +495,7 @@ export default function ManufacturingWebsitesPage() {
         title="What if every prospective customer could"
         italicTitle="visit your factory?"
         bg="bg-[#0a0a0a]"
+        decor={<ScrollSpiral className="absolute -top-16 -left-14 hidden xl:block opacity-70" size={240} turn={-180} />}
       >
         <OrvaneLive />
         <ExperienceText
@@ -472,9 +511,19 @@ export default function ManufacturingWebsitesPage() {
         label="Featured · AQUERON · Water engineering and infrastructure"
         title="What if a complex engineering process could"
         italicTitle="explain itself?"
+        decor={<><SilkCanvas flip className="opacity-60" /><ScrollSpiral className="absolute top-12 -right-14 hidden xl:block opacity-80" size={280} /></>}
       >
-        <LoopVideo src={`${A}/aqueron-tour.mp4`} poster={`${A}/aqueron-tour.webp`} className="border border-white/10"
-          label="Screen recording of the AQUERON concept site: intake, settling, filtration, membrane and disinfection stages" />
+        <div className="relative" style={{ perspective: 1600 }}>
+          <Glow className="inset-[10%]" />
+          <div className={`relative lg:[transform:rotateX(4deg)] lg:hover:[transform:rotateX(0deg)] transition-transform duration-700 origin-bottom ${DEPTH}`}>
+            <LoopVideo src={`${A}/aqueron-tour.mp4`} poster={`${A}/aqueron-tour.webp`} className="border border-white/10"
+              label="Screen recording of the AQUERON concept site: intake, settling, filtration, membrane and disinfection stages" />
+          </div>
+          <FloatPill className="hidden lg:block absolute -left-5 -top-5 z-10" tilt={-10}>Process, step by step</FloatPill>
+          <div className="hidden lg:block absolute -right-6 -bottom-8 z-10">
+            <SpinBadge text="EXPLORE AQUERON • LIVE CONCEPT • " href={AQUERON_URL} label="Explore the AQUERON concept site" size={112} />
+          </div>
+        </div>
         <ExperienceText
           name="AQUERON"
           href={AQUERON_URL}
@@ -489,6 +538,7 @@ export default function ManufacturingWebsitesPage() {
         title="What could your customers understand"
         italicTitle="before they ever speak to you?"
         bg="bg-[#0a0a0a]"
+        decor={<><SilkCanvas className="opacity-40" /><ScrollSpiral className="absolute -bottom-16 -left-14 hidden xl:block opacity-70" size={240} turn={-180} /></>}
       >
         <Capabilities />
       </EditorialSection>
@@ -498,11 +548,13 @@ export default function ManufacturingWebsitesPage() {
         label="The complete offering"
         title="From understanding your business"
         italicTitle="to launching your website."
+        decor={<StickySilk flip className="opacity-60" />}
       >
         <Timeline />
       </EditorialSection>
 
-      <EditorialSection chapter="06" label="Proof" title="Experience" italicTitle="you can trust." bg="bg-[#0a0a0a]">
+      <EditorialSection chapter="06" label="Proof" title="Experience" italicTitle="you can trust." bg="bg-[#0a0a0a]"
+        decor={<><SilkCanvas className="opacity-40" /><ScrollSpiral className="absolute -top-16 -right-12 hidden xl:block opacity-80" size={260} /></>}>
         <WorkRow
           items={[
             {
@@ -523,7 +575,7 @@ export default function ManufacturingWebsitesPage() {
         />
         <div className="grid md:grid-cols-3 gap-6 mt-16">
           {TESTIMONIALS.map((t) => (
-            <figure key={t.name} className="ui-card p-8 m-0 flex flex-col">
+            <figure key={t.name} className={`ui-card p-8 m-0 flex flex-col transition-transform duration-500 hover:-translate-y-2 ${DEPTH}`}>
               <blockquote className="text-white/85 leading-relaxed flex-1">&ldquo;{t.text}&rdquo;</blockquote>
               <figcaption className="flex items-center gap-3 pt-6 mt-8 border-t border-white/10">
                 {t.image && <img src={t.image} alt="" className="w-10 h-10 rounded-full object-cover bg-white/5" loading="lazy" />}
@@ -546,9 +598,23 @@ export default function ManufacturingWebsitesPage() {
         </div>
       </EditorialSection>
 
-      <EditorialSection chapter="07" label="About Marc" title="I like working with people" italicTitle="who build things.">
+      <EditorialSection chapter="07" label="About Marc" title="I like working with people" italicTitle="who build things."
+        decor={<><SilkCanvas flip className="opacity-50" /><ScrollSpiral className="absolute -bottom-16 -left-14 hidden xl:block opacity-70" size={240} turn={-180} /></>}>
         <div className="grid lg:grid-cols-[5fr_7fr] gap-12 lg:gap-20 items-start">
-          <img src={`${A}/marc.webp`} alt="Marc Friedman" className="block w-full h-auto max-w-md bg-[#141414]" loading="lazy" />
+          <div className="relative mx-auto lg:mx-0 w-full max-w-[380px]" style={{ perspective: 1400 }}>
+            <div className="relative lg:[transform:rotateY(-8deg)]">
+              <div className="absolute inset-[8%] rounded-full bg-[#A3D1FF]/25 blur-[60px]" />
+              <div className={`relative overflow-hidden bg-[#1b1b1b] border border-white/10 ${DEPTH}`}>
+                <img src={`${A}/marc.webp`} alt="Marc Friedman" className="block w-full h-auto" loading="lazy" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                <span className="absolute left-4 bottom-4 text-[10px] font-mono uppercase tracking-[0.3em] text-white/80">Marc Friedman · Blender + three.js</span>
+              </div>
+              <FloatPill className="absolute -left-6 top-10 z-10" tilt={-12}>Designer + developer</FloatPill>
+              <div className="absolute -right-6 -bottom-8 z-10">
+                <SpinBadge text="LET'S BUILD • START A CONVERSATION • " href="#start" label="Start a conversation" size={108} />
+              </div>
+            </div>
+          </div>
           <div>
             <div className="text-lg md:text-xl text-white/75 leading-relaxed space-y-6">
               <p>I&apos;m Marc. For six years I&apos;ve designed and built websites myself, more than 50 of them, for companies in the US, Europe and Africa. The person on your first call is the person who writes the code and builds the 3D.</p>
@@ -556,7 +622,7 @@ export default function ManufacturingWebsitesPage() {
               <p>ORVANE and AQUERON came out of that curiosity. I built both from scratch, the models scripted in Blender and the sites in three.js, to see how much of an industrial operation a website can show.</p>
             </div>
             <figure className="mt-12 m-0">
-              <LoopVideo src={`${A}/aqueron-pump.mp4`} poster={`${A}/aqueron-pump.webp`} className="border border-white/10" label="AQUERON pump explorer" />
+              <div className={DEPTH}><LoopVideo src={`${A}/aqueron-pump.mp4`} poster={`${A}/aqueron-pump.webp`} className="border border-white/10" label="AQUERON pump explorer" /></div>
               <figcaption className="mt-4 text-[10px] md:text-xs font-mono uppercase tracking-[0.25em] text-white/50">
                 The AQUERON pump explorer · modelled by script in Blender, rendered live in the browser
               </figcaption>
@@ -570,8 +636,11 @@ export default function ManufacturingWebsitesPage() {
 
       <ServiceNavigator currentSlug="manufacturing-websites" />
 
-      <section id="start" className="relative bg-[#0a0a0a] py-32 md:py-40 px-6 lg:px-12 border-t border-white/10">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-[5fr_6fr] gap-12 lg:gap-20">
+      <section id="start" className="relative bg-[#0a0a0a] py-32 md:py-40 px-6 lg:px-12 border-t border-white/10 overflow-hidden">
+        <SilkCanvas flip />
+        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#A3D1FF]/5 rounded-full blur-[120px] pointer-events-none" />
+        <ScrollSpiral className="absolute -bottom-12 -right-10 hidden lg:block opacity-80" size={280} turn={-180} />
+        <div className="max-w-7xl mx-auto relative grid lg:grid-cols-[5fr_6fr] gap-12 lg:gap-20">
           <div>
             <ChapterMarker number="Colophon" label="Start a conversation" />
             <h2 className="text-white leading-[0.95] tracking-[-0.04em] mb-10" style={{ fontFamily: SERIF, fontSize: 'clamp(2.25rem, 5vw, 4.5rem)', fontWeight: 400 }}>
