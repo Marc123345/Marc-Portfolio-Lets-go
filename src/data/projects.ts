@@ -32,6 +32,36 @@ export const PROJECTS: Project[] = [
     tags: ['React 18', 'TypeScript', 'Postgres', 'GSAP'],
   },
   {
+    title: 'ORVANE',
+    category: 'Manufacturing · 3D Concept',
+    blurb:
+      'Concept website for a precision manufacturer. Buyers walk a Blender-modelled factory hall in the browser and take a gearbox apart.',
+    image: '/images/case-studies/orvane/cover.webp',
+    liveUrl: 'https://orvane-concept.vercel.app',
+    caseStudyUrl: '/work/case-studies/orvane/',
+    stats: [
+      { value: '6', label: 'Stations' },
+      { value: '292 KB', label: 'Factory Model' },
+      { value: 'Concept', label: 'Status' },
+    ],
+    tags: ['three.js', 'Blender', 'Vite'],
+  },
+  {
+    title: 'AQUERON',
+    category: 'Water Infrastructure · 3D Concept',
+    blurb:
+      'Concept website for a water-treatment firm. A six-stage 3D plant journey and a pump explorer, written in plain language.',
+    image: '/images/case-studies/aqueron/cover.webp',
+    liveUrl: 'https://aqueron.vercel.app',
+    caseStudyUrl: '/work/case-studies/aqueron/',
+    stats: [
+      { value: '6', label: 'Stages' },
+      { value: '-75%', label: 'Draw Calls' },
+      { value: 'Concept', label: 'Status' },
+    ],
+    tags: ['Next.js', 'React Three Fiber', 'Blender'],
+  },
+  {
     title: 'Silicon Atlas',
     category: 'Product UX · Engineering',
     blurb:

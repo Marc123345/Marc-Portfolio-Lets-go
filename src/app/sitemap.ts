@@ -73,6 +73,8 @@ const entries: Entry[] = [
   { path: 'work/case-studies/sentinel-ds', priority: 0.8 },
   { path: 'work/case-studies/silicon-atlas', priority: 0.8, lastModified: '2026-11-26' },
   { path: 'work/case-studies/relay', priority: 0.8, lastModified: '2026-11-26' },
+  { path: 'work/case-studies/orvane', priority: 0.8, lastModified: '2026-12-17' },
+  { path: 'work/case-studies/aqueron', priority: 0.8, lastModified: '2026-12-17' },
 
   // Blog posts
   { path: 'blog/multiplayer-cursors-in-react', priority: 0.8, lastModified: '2026-12-02' },
@@ -86,6 +88,9 @@ const entries: Entry[] = [
   { path: 'blog/ai-copilot-ux-transparent-optional', priority: 0.8, lastModified: '2026-10-29' },
   { path: 'blog/headless-cms-explained', priority: 0.8, lastModified: '2026-10-15' },
   { path: 'blog/nextjs-vs-webflow', priority: 0.8, lastModified: '2026-10-15' },
+  { path: 'blog/manufacturing-website-as-impressive-as-your-factory', priority: 0.8, lastModified: '2026-12-17' },
+  { path: 'blog/interactive-3d-engineering-companies-sell-complex-solutions', priority: 0.8, lastModified: '2026-12-17' },
+  { path: 'blog/what-b2b-buyers-need-to-see-before-requesting-a-quote', priority: 0.8, lastModified: '2026-12-17' },
   { path: 'blog/faster-site-worth-in-leads', priority: 0.8, lastModified: '2026-10-15' },
   { path: 'blog/top-10-b2b-web-design-agencies-2026', priority: 0.8, lastModified: '2026-10-15' },
   { path: 'blog/anti-design-texture-nostalgia-2026', priority: 0.8, lastModified: '2026-10-14' },

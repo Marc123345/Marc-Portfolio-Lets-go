@@ -76,6 +76,8 @@ export type CaseStudyConfig = {
   // Product flows recorded on Vimeo, shown full width.
   // width/height are the recording's size, used for the aspect ratio.
   videos?: { vimeoId: string; title: string; width: number; height: number }[];
+  // Self-hosted screen recordings (mp4 + poster), shown full width with native controls.
+  clips?: { src: string; poster: string; title: string }[];
 
   // Next case
   next: {
@@ -192,7 +194,7 @@ function ImageRow({ items, fullImages }: { items: CaseStudyConfig['gallery']; fu
 export default function CaseStudyLayout({ config }: { config: CaseStudyConfig }) {
   const {
     kicker, pkg, title, italicWord, tagline, heroImage, heroVideo, metaStats, liveUrl,
-    marquee, challenge, solution, results, gallery, videos = [], next, strategy = [], validation,
+    marquee, challenge, solution, results, gallery, videos = [], clips = [], next, strategy = [], validation,
   } = config;
   const buyButton = liveUrl && config.purchaseLabel ? (
     <a className="ui-btn ui-btn-primary mt-6" href={liveUrl}>
@@ -378,6 +380,26 @@ export default function CaseStudyLayout({ config }: { config: CaseStudyConfig })
                     />
                   </div>
                   <figcaption className="px-5 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">{v.title}</figcaption>
+                </motion.figure>
+              ))}
+            </div>
+          )}
+
+          {clips.length > 0 && (
+            <div className="my-6 space-y-6">
+              {clips.map((c) => (
+                <motion.figure key={c.src} {...reveal} className="overflow-hidden rounded-[20px] bg-[#111]">
+                  <video
+                    src={c.src}
+                    poster={c.poster}
+                    controls
+                    muted
+                    playsInline
+                    preload="none"
+                    aria-label={c.title}
+                    className="block w-full h-auto"
+                  />
+                  <figcaption className="px-5 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">{c.title}</figcaption>
                 </motion.figure>
               ))}
             </div>

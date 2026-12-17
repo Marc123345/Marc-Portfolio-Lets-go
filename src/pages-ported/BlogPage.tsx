@@ -38,6 +38,36 @@ type Post = {
 
 const posts: Post[] = [
   {
+    id: 'manufacturing-website-as-impressive-as-your-factory',
+    title: "Why Your Manufacturing Website Should Be as Impressive as Your Factory",
+    excerpt:
+      "Most manufacturers look far smaller online than they are. How buyers judge suppliers from a screen, how to show capacity and precision, and where a virtual factory tour fits.",
+    date: 'December 17, 2026',
+    readTime: '7 min read',
+    image: '/images/case-studies/orvane/cover.webp',
+    categories: ["Manufacturing", "3D", "B2B"],
+  },
+  {
+    id: 'interactive-3d-engineering-companies-sell-complex-solutions',
+    title: "How Interactive 3D Is Changing the Way Engineering Companies Sell Complex Solutions",
+    excerpt:
+      "Interactive 3D helps engineering firms explain processes and equipment to technical and non-technical buyers. What it does well, what it costs, and when it makes commercial sense.",
+    date: 'December 17, 2026',
+    readTime: '8 min read',
+    image: '/images/case-studies/aqueron/cover.webp',
+    categories: ["Engineering", "3D", "Sales"],
+  },
+  {
+    id: 'what-b2b-buyers-need-to-see-before-requesting-a-quote',
+    title: "What B2B Buyers Need to See on Your Website Before Requesting a Quote",
+    excerpt:
+      "For CEOs, managing directors and sales directors: how B2B buyers decide, the technical evidence that builds credibility, and how to design a website that brings in better-qualified enquiries.",
+    date: 'December 17, 2026',
+    readTime: '8 min read',
+    image: '/images/case-studies/orvane/explore.webp',
+    categories: ["B2B", "Conversion", "Manufacturing"],
+  },
+  {
     id: 'multiplayer-cursors-in-react',
     title: "Multiplayer Cursors in 50 Lines of React",
     excerpt:
