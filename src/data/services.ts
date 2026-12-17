@@ -24,6 +24,15 @@ export const SERVICES: ArcCard[] = [
     bullets: ['React + Next.js', 'CMS + integrations', '4–12 week builds'],
   },
   {
+    id: 'manufacturing-websites',
+    title: 'Websites for Manufacturers',
+    category: 'Industrial',
+    blurb:
+      'Immersive websites and interactive 3D for manufacturing, engineering and infrastructure companies.',
+    href: '/services/manufacturing-websites/',
+    bullets: ['Virtual facility tours', 'Interactive 3D products', 'Blender + three.js'],
+  },
+  {
     id: 'design',
     title: 'UX/UI Design for Complex Systems',
     category: 'Design',

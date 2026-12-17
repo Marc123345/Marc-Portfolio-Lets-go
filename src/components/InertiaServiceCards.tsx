@@ -15,7 +15,7 @@ import Link from 'next/link';
 import { animate, motion, useMotionValue } from 'framer-motion';
 import {
   ArrowUpRight, Briefcase, Code2, PenTool, Layers, Rocket, Sparkles,
-  ShieldCheck, FileSearch, MessageSquareQuote, BrainCircuit, MapPin, Wrench,
+  ShieldCheck, FileSearch, MessageSquareQuote, BrainCircuit, MapPin, Wrench, Factory,
   type LucideIcon,
 } from 'lucide-react';
 import type { ArcCard } from '@/components/ArcSlider';
@@ -27,6 +27,7 @@ const IK = 'https://ik.imagekit.io/qcvroy8xpd';
 const VIMEO = 'https://i.vimeocdn.com/video';
 const VISUALS: Record<string, { icon: LucideIcon; image: string; project: string }> = {
   'b2b-web-design':      { icon: Briefcase,          project: 'Binns Media Group', image: `${IK}/Mockup%201%20-%201x1.png?updatedAt=1767538712766&tr=w-640` },
+  'manufacturing-websites': { icon: Factory,       project: 'ORVANE (concept)',  image: '/images/manufacturing-websites/cap-facility.webp' },
   'web-development':     { icon: Code2,              project: 'True Bilt Roofing', image: `${IK}/True-Bilt-Roofing-Homepage-Image-Only.jpg?updatedAt=1794496683148&tr=w-640` },
   'design':              { icon: PenTool,            project: 'Videoleap',         image: `${VIMEO}/1725294113-420903a21824db245b69d45b8cdf9e617abde67e6a9cfe4189233518a69e7471-d_640?region=us` },
   'design-systems':      { icon: Layers,             project: 'Videoleap',         image: `${VIMEO}/1725299147-e7ee777ef41af59a9586f356fb324b2f196242d92db451c5a44f760574320553-d_640?region=us` },

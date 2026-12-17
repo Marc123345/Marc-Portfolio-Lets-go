@@ -92,6 +92,7 @@ const FOOTER_COLUMNS: FooterGroup[][] = [
       links: [
         { label: 'B2B Web Design', href: '/services/b2b-web-design/' },
         { label: 'Web Development', href: '/services/web-development' },
+        { label: 'Websites for Manufacturers', href: '/services/manufacturing-websites/' },
         { label: 'UX/UI Design for Complex Systems', href: '/services/ux-ui-design/' },
         { label: 'Design Systems', href: '/services/design-systems/' },
         { label: 'AI Integration', href: '/services/ai-integration' },
