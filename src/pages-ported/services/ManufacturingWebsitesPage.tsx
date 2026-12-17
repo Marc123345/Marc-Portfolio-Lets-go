@@ -602,9 +602,9 @@ export default function ManufacturingWebsitesPage() {
       </EditorialSection>
 
       <EditorialSection chapter="07" label="About Marc" title="I like working with people" italicTitle="who build things."
-        decor={<><SilkCanvas flip className="opacity-50" /><ScrollSpiral className="absolute -bottom-16 -left-14 hidden xl:block opacity-70" size={240} turn={-180} /></>}>
-        <div className="grid lg:grid-cols-[5fr_7fr] gap-12 lg:gap-20 items-start">
-          <div className="relative mx-auto lg:mx-0 w-full max-w-[380px]" style={{ perspective: 1400 }}>
+        decor={<><SilkCanvas flip className="opacity-50" /><ScrollSpiral className="absolute -top-16 -right-12 hidden xl:block opacity-70" size={240} turn={-180} /></>}>
+        <div className="grid lg:grid-cols-[5fr_7fr] gap-12 lg:gap-20 items-center">
+          <div className="relative mx-auto lg:mx-0 w-full max-w-[380px] lg:max-w-[420px]" style={{ perspective: 1400 }}>
             <div className="relative lg:[transform:rotateY(-8deg)]">
               <div className="absolute inset-[8%] rounded-full bg-[#A3D1FF]/25 blur-[60px]" />
               <div className={`relative overflow-hidden bg-[#1b1b1b] border border-white/10 ${DEPTH}`}>
@@ -624,17 +624,18 @@ export default function ManufacturingWebsitesPage() {
               <p>Most of my projects start with a lot of questions about how the business runs: what the machines do, where the bottlenecks are, what buyers ask when they visit. The story for the website is usually somewhere in those answers.</p>
               <p>ORVANE and AQUERON came out of that curiosity. I built both from scratch, the models scripted in Blender and the sites in three.js, to see how much of an industrial operation a website can show.</p>
             </div>
-            <figure className="mt-12 m-0">
-              <div className={DEPTH}><LoopVideo src={`${A}/aqueron-pump.mp4`} poster={`${A}/aqueron-pump.webp`} className="border border-white/10" label="AQUERON pump explorer" /></div>
-              <figcaption className="mt-4 text-[10px] md:text-xs font-mono uppercase tracking-[0.25em] text-white/50">
-                The AQUERON pump explorer · modelled by script in Blender, rendered live in the browser
-              </figcaption>
-            </figure>
             <Link href="/about/" className="inline-flex items-center gap-2 mt-10 text-white/70 hover:text-[#A3D1FF] text-sm font-medium border-b border-white/20 hover:border-[#A3D1FF] pb-0.5 transition-colors">
               More about me
             </Link>
           </div>
         </div>
+        <figure className="mt-20 lg:mt-28 m-0 relative">
+          <Glow className="inset-[12%] hidden lg:block" />
+          <div className={`relative ${DEPTH}`}><LoopVideo src={`${A}/aqueron-pump.mp4`} poster={`${A}/aqueron-pump.webp`} className="border border-white/10" label="AQUERON pump explorer" /></div>
+          <figcaption className="mt-4 text-[10px] md:text-xs font-mono uppercase tracking-[0.25em] text-white/50">
+            The AQUERON pump explorer · modelled by script in Blender, rendered live in the browser
+          </figcaption>
+        </figure>
       </EditorialSection>
 
       <ServiceNavigator currentSlug="manufacturing-websites" />
