@@ -18,6 +18,7 @@ Marc Friedman is a freelance website designer and full stack developer operating
 ## Services
 
 - Custom Web Design & Development
+- Websites for Manufacturers & Engineering Companies (immersive 3D, virtual facility tours): https://www.marcfriedmanportfolio.com/services/manufacturing-websites/
 - UI/UX Design & Design Systems
 - SaaS & Web Application Development
 - Startup MVP Development (launch in 30 days)

@@ -64,6 +64,11 @@ Custom website development with modern technologies, SEO-ready websites that loa
 
 URL: https://www.marcfriedmanportfolio.com/services/web-development
 
+### Websites for Manufacturers & Engineering Companies
+Immersive websites, interactive 3D and digital strategy for manufacturing, engineering, infrastructure and industrial technology companies. Virtual facility tours, interactive and exploded product views, process visualisation, digital product catalogues, interactive case studies and quotation journeys. 3D models built in Blender and rendered in the browser with three.js. Concept studies: ORVANE (manufacturing, https://orvane-concept.vercel.app) and AQUERON (water infrastructure, https://aqueron.vercel.app), both fictional companies.
+
+URL: https://www.marcfriedmanportfolio.com/services/manufacturing-websites/
+
 ### 2. UI/UX Design
 User-centered design solutions including UI design, UX design, design systems, interaction design, product strategy, and design audits.
 
